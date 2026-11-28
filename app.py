@@ -5,6 +5,7 @@ import io
 from datetime import date, datetime, timedelta
 
 import streamlit as st
+import pandas as pd
 
 from habit_manager import (
     get_habits,
@@ -461,7 +462,6 @@ def show_calendar_cell(day_number, status, extra_class=""):
         unsafe_allow_html=True,
     )
 
-
 # ---------------------------------------------------------
 # SIDEBAR NAVIGATION
 # ---------------------------------------------------------
@@ -597,6 +597,7 @@ if page == "Dashboard":
                         st.rerun()
                     except Exception as error:
                         st.error(f"Could not save check-in: {error}")
+
     else:
         st.markdown(
             """
@@ -619,24 +620,41 @@ if page == "Dashboard":
 
     st.markdown('<div class="section-title">Your weekly activity</div>', unsafe_allow_html=True)
 
-    weekly_data = []
+    # Build the last-seven-days chart in chronological order.
+    weekday_order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    weekly_rows = []
 
     for offset in range(6, -1, -1):
-        day = today - timedelta(days=offset)
+        chart_day = today - timedelta(days=offset)
 
-        count = sum(
-            1 for habit in habits
-            if day in get_completed_dates(habit)
+        # Count each habit at most once per date.
+        # Valid weekend check-ins for daily and weekly habits are included.
+        checkin_count = sum(
+            1
+            for habit in habits
+            if chart_day in get_completed_dates(habit)
         )
 
-        weekly_data.append(
+        weekly_rows.append(
             {
-                "Day": day.strftime("%a"),
-                "Check-ins": count,
+                "Date": chart_day,
+                "Day": chart_day.strftime("%a"),
+                "Check-ins": checkin_count,
             }
         )
 
     if habits:
+        weekly_data = pd.DataFrame(weekly_rows)
+
+        # Explicit chronological weekday ordering.
+        weekly_data["Day"] = pd.Categorical(
+            weekly_data["Day"],
+            categories=weekday_order,
+            ordered=True,
+        )
+
+        weekly_data = weekly_data.sort_values("Date")
+
         st.bar_chart(
             weekly_data,
             x="Day",
@@ -645,7 +663,6 @@ if page == "Dashboard":
         )
     else:
         st.caption("Your weekly activity chart will appear once you start checking in.")
-
 
 # ---------------------------------------------------------
 # MY HABITS
@@ -909,7 +926,6 @@ elif page == "Check In":
         col1, col2 = st.columns(2)
         col1.metric("Current streak", current)
         col2.metric("Longest streak", longest)
-
 
 # ---------------------------------------------------------
 # CALENDAR
