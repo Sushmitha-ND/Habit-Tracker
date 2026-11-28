@@ -1,0 +1,62 @@
+
+{
+  "habits": [
+    {
+      "id": 101,
+      "name": "Morning Reading",
+      "frequency": "daily",
+      "check_ins": [
+        {
+          "date": "2026-11-25",
+          "completed_at": "2026-11-25T08:00:00+05:30"
+        },
+        {
+          "date": "2026-11-26",
+          "completed_at": "2026-11-26T08:05:00+05:30"
+        },
+        {
+          "date": "2026-11-27",
+          "completed_at": "2026-11-27T08:10:00+05:30"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Daily Journaling",
+      "frequency": "weekdays",
+      "check_ins": [
+        {
+          "date": "2026-11-25",
+          "completed_at": "2026-11-25T20:00:00+05:30"
+        },
+        {
+          "date": "2026-11-26",
+          "completed_at": "2026-11-26T20:00:00+05:30"
+        },
+        {
+          "date": "2026-11-27",
+          "completed_at": "2026-11-27T20:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Weekly Planning",
+      "frequency": "weekly",
+      "check_ins": [
+        {
+          "date": "2026-11-09",
+          "completed_at": "2026-11-09T09:00:00+05:30"
+        },
+        {
+          "date": "2026-11-16",
+          "completed_at": "2026-11-16T09:00:00+05:30"
+        },
+        {
+          "date": "2026-11-23",
+          "completed_at": "2026-11-23T09:00:00+05:30"
+        }
+      ]
+    }
+  ]
+}
