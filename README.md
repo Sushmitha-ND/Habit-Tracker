@@ -61,6 +61,17 @@ Built as part of the CodeNova Python Programming Internship.
 
 ---
 
+## Project Demonstration
+
+The following video demonstrates the working application, its main features, and the interactive dashboard.
+
+**Demo Video:** `Habit-Tracker.mp4`
+
+[▶ Watch Momentum – Habit Tracker Demo]
+[Momentum](https://drive.google.com/file/d/1nTJr6zqOLgkw1r4QaExt7TbI_7kFdnSS/view?usp=sharing)
+
+---
+
 ## Project Structure
 
 ```text
@@ -172,6 +183,7 @@ The application calculates streaks according to each habit's selected frequency.
 - A week counts as completed when the habit has at least one valid check-in during that week.
 
 ### Longest Streak
+
 The longest streak represents the maximum number of consecutive scheduled periods completed historically.
 
 ### Monthly Completion Rate
